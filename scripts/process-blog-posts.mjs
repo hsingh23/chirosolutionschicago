@@ -63,7 +63,7 @@ async function processBlogPosts() {
       id: "https://www.chirosolutionschicago.com/",
       link: "https://www.chirosolutionschicago.com/blog",
       language: "en",
-      image: "https://www.chirosolutionschicago.com/logo.png",
+      image: "https://www.chirosolutionschicago.com/images/icons/icon-192.png",
       favicon: "https://www.chirosolutionschicago.com/images/icons/icon-192.png",
       copyright: `All rights reserved ${new Date().getFullYear()}, Dr. Daniel M. Dziekan`,
       author: {

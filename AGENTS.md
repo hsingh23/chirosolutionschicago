@@ -15,15 +15,16 @@ pnpm lint                   # next lint --fix
 node scripts/process-blog-posts.mjs   # re-run after editing app/blog/posts/*.md
 ```
 
-There are no tests in this repo. Verification is `pnpm build` (catches TS/ESLint
-errors) plus manual page checks in `pnpm dev`.
+`pnpm test` (node --test, needs Node 22.6+) checks the contact link, sitemap, robots
+and image paths. Beyond that, verification is `pnpm build` (catches TS/ESLint errors)
+plus manual page checks in `pnpm dev`.
 
 ## Architecture map
 
 - **Rendering**: single root layout `app/layout.tsx` (Inter font, global metadata,
   `Providers` → `Header` → `main` → `Footer`). All pages are client components
-  except `app/blog/[slug]/page.tsx` and `app/blog/metadata.ts`, which are async
-  server components reading the filesystem.
+  except `app/blog/[slug]/page.tsx`, an async server component reading the
+  filesystem.
 - **Blog content pipeline (two paths — know the difference)**:
   1. *Build time*: `scripts/process-blog-posts.mjs` parses `app/blog/posts/*.md`
      frontmatter → writes `public/blog-posts.json` (excerpts, reading time,
@@ -31,15 +32,14 @@ errors) plus manual page checks in `pnpm dev`.
      (`app/blog/page.tsx`) imports the generated JSON.
   2. *Request time*: `app/blog/[slug]/page.tsx` re-reads the same markdown with
      `gray-matter` + `remark`/`remark-html` for the full post page + per-post
-     metadata. `app/blog/metadata.ts` derives section metadata from the JSON.
+     metadata.
 - **Services explorer**: `app/services/page.tsx` holds a hardcoded `services` array
   (id, name, descriptions, FAQs, related posts). Deep links via `/services?service=<id>`
   handled with `useSearchParams` + `pushState`.
 - **State/URL sync**: blog filters (search/tag/category) sync to query params with
   `pushState`/`popstate` (no router dependency in that client component).
 - **PWA**: `next.config.mjs` wraps the config with `next-pwa` (CacheFirst image
-  caching); `app/hooks/usePWA.tsx` reloads the page when a new SW takes control;
-  `middleware.ts` sets immutable `Cache-Control` on image paths.
+  caching); `middleware.ts` sets immutable `Cache-Control` on image paths.
 - **Third-party**: Schedulicity booking widget (header/footer buttons and
   `/booking` page, Schedulicity ID `NCST6P`); hero video hosted on imgur;
   remote images from `images.unsplash.com` / `apm.info` (allow-listed in
@@ -62,9 +62,6 @@ errors) plus manual page checks in `pnpm dev`.
 
 ## Gotchas
 
-- **`app/components/` vs `components/`**: both contain Header/Footer/Providers.
-  The root layout imports from `components/`; the `app/components` copies are
-  legacy/unused — don't edit them by accident.
 - **Generated artifacts are committed**: `public/blog-posts.json`, `public/rss.xml`,
   `public/sitemap.xml`, `public/sw.js`, `public/workbox-*.js`. After changing
   posts, re-run the process script or the listing/RSS will be stale; `sw.js`/
@@ -76,7 +73,10 @@ errors) plus manual page checks in `pnpm dev`.
   unless asked.
 - **Remote images** must be allow-listed in `next.config.mjs` (`images.domains`/
   `remotePatterns`) or `next/image` will throw at runtime.
-- The contact form has **no backend** — `handleSubmit` only logs to console.
+- The contact form has **no backend** — it opens the visitor's email app with the
+  message filled in (`lib/contactMailto.ts`).
+- New blog posts must be added to `public/sitemap.xml` by hand; `pnpm test` fails if
+  one is missing.
 
 ## Verifying changes
 

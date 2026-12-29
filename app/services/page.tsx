@@ -373,6 +373,15 @@ export default function Services() {
     }
   }, [searchParams]);
 
+  useEffect(() => {
+    const showServiceFromUrl = () => {
+      const serviceId = new URLSearchParams(window.location.search).get("service");
+      setActiveService(services.find((s) => s.id === serviceId) ?? services[0]);
+    };
+    window.addEventListener("popstate", showServiceFromUrl);
+    return () => window.removeEventListener("popstate", showServiceFromUrl);
+  }, []);
+
   const handleServiceClick = (service: (typeof services)[0]) => {
     setActiveService(service);
     setIsMobileMenuOpen(false);
