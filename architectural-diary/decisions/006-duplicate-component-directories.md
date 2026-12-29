@@ -1,7 +1,7 @@
 # 006 — Two component directories (legacy duplicate kept)
 
 - **Date:** introduced 2025-01-19 (`0adcd41`), re-added 2025-02-19 (`438c334`)
-- **Status:** Accepted as tech debt (documented, not resolved)
+- **Status:** Resolved 2026-12 — the unused `app/components/` copies were deleted
 - **Context:** The initial site build placed Header/Footer/Providers/
   ScrollToTop/not-found under `app/components/`. Later work standardized on a
   top-level `components/` directory (shadcn convention alongside `components.json`

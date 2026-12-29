@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { FaPhone, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
+import { CONTACT_EMAIL, contactMailto } from "@/lib/contactMailto";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -10,6 +11,7 @@ export default function Contact() {
     email: "",
     message: "",
   });
+  const [emailOpened, setEmailOpened] = useState(false);
 
   interface FormData {
     name: string;
@@ -27,11 +29,8 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
     e.preventDefault();
-    // Here you would typically send the form data to your backend or a service like Formspree
-    console.log("Form submitted:", formData);
-    // Reset form after submission
-    setFormData({ name: "", email: "", message: "" });
-    alert("Thank you for your message. We will get back to you soon!");
+    window.location.href = contactMailto(formData);
+    setEmailOpened(true);
   };
 
   return (
@@ -88,9 +87,14 @@ export default function Contact() {
               </div>
               <div>
                 <button type="submit" className="w-full bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition duration-300">
-                  Send Message
+                  Continue in Email App
                 </button>
               </div>
+              {emailOpened && (
+                <p role="status" className="text-gray-700">
+                  Your email app should have opened with this message ready to send. If it didn't, write to {CONTACT_EMAIL} or call (773) 529-6530.
+                </p>
+              )}
             </form>
           </motion.div>
 
@@ -107,7 +111,7 @@ export default function Contact() {
               </div>
               <div className="flex items-center">
                 <FaEnvelope className="text-blue-600 mr-4" size={24} />
-                <p>chirosolutionschicago@gmail.com</p>
+                <p>{CONTACT_EMAIL}</p>
               </div>
             </div>
 

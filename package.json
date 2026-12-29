@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint --fix",
+    "test": "node --test --experimental-strip-types tests/*.test.mjs",
     "postinstall": "node scripts/process-blog-posts.mjs"
   },
   "dependencies": {

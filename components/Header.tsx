@@ -1,13 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 import { FaBars, FaTimes, FaCalendar } from "react-icons/fa";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(true);
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
@@ -22,16 +21,16 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-white/90 backdrop-blur-sm shadow-md" : "bg-white/90 backdrop-blur-sm shadow-md"}`}
+      className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm shadow-md"
     >
       <nav className="container mx-auto px-6 py-4">
         <div className="flex justify-between items-center">
-          <Link href="/" className={`text-xl font-bold transition-colors ${isScrolled ? "text-gray-900" : "text-gray-900"}`}>
+          <Link href="/" className="text-xl font-bold text-gray-900">
           Natural Chiropractic Solutions
           </Link>
           <div className="hidden md:flex items-center space-x-8">
             {menuItems.filter(item => !item.hidden).map((item) => (
-              <Link key={item.href} href={item.href} className={`transition-colors ${isScrolled ? "text-gray-800 hover:text-blue-600" : "text-white hover:text-blue-200"}`}>
+              <Link key={item.href} href={item.href} className="transition-colors text-gray-800 hover:text-blue-600">
                 {item.label}
               </Link>
             ))}
@@ -39,15 +38,13 @@ const Header = () => {
               href="https://www.schedulicity.com/scheduling/NCST6P"
               target="_blank"
               rel="noopener noreferrer"
-              className={`flex items-center gap-2 px-4 py-2 rounded-full transition-colors ${
-                isScrolled ? "bg-blue-600 text-white hover:bg-blue-700" : "bg-white/20 text-white hover:bg-white/30"
-              }`}
+              className="flex items-center gap-2 px-4 py-2 rounded-full transition-colors bg-blue-600 text-white hover:bg-blue-700"
             >
               <FaCalendar size={16} />
               Book Now
             </a>
           </div>
-          <button onClick={toggleMenu} className={`md:hidden focus:outline-none transition-colors ${isScrolled ? "text-gray-800" : "text-white"}`}>
+          <button onClick={toggleMenu} className="md:hidden focus:outline-none text-gray-800">
             {isOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
           </button>
         </div>

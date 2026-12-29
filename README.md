@@ -10,7 +10,7 @@ holistic wellness practice in Lincoln Park, Chicago.
 
 A single-site Next.js App Router application presenting the practice online:
 
-- **Marketing pages** — home, about, services, plans, testimonials, gallery, booking, contact, privacy, terms.
+- **Marketing pages** — home, about, services, plans, testimonials, booking, contact, privacy, terms.
 - **Services explorer** — 11 services (chiropractic adjustments, Mei Zen cosmetic acupuncture, electric stimulation acupuncture, rehab & physiotherapy, red light therapy, cupping, infrared sauna, therapeutic exercises, TCM, nutrition & detox) with deep links (`/services?service=<id>`), FAQs, and related posts.
 - **Markdown blog** — posts authored as `.md` with frontmatter, compiled at install time into `public/blog-posts.json` and `public/rss.xml`; listing with URL-synced search/tag/category filtering; post pages with JSON-LD structured data, reading time, and OG/Twitter cards.
 - **PWA** — installable via `next-pwa` (web manifest, service worker, aggressive image caching, auto-reload on SW update).
@@ -58,18 +58,15 @@ generated JSON; post pages read the markdown directly at request time.
 ```
 app/
   page.tsx                 # home: hero video, stats, core services, testimonial carousel, FAQ
-  about|booking|contact|gallery|plans|privacy|terms|testimonials/page.tsx
+  about|booking|contact|plans|privacy|terms|testimonials/page.tsx
   services/page.tsx        # 11-service explorer, ?service=<id> deep links
   blog/
     page.tsx               # listing; consumes public/blog-posts.json; URL-synced filters
     [slug]/page.tsx        # post page: gray-matter + remark, JSON-LD, OG/Twitter metadata
     layout.tsx             # blog shell (sidebar, shared metadata)
-    metadata.ts            # blog-section metadata generator
     posts/*.md             # 12 markdown posts (source of truth)
-components/                # Header, Footer, Providers, BlogSidebar, OptimizedImage, not-found
-app/components/            # older duplicates of Header/Footer/Providers/ScrollToTop (unused)
-app/hooks/usePWA.tsx       # service-worker update → auto reload
-lib/utils.ts               # cn() class-merge helper
+components/                # Header, Footer, Providers, BlogSidebar
+lib/                       # cn() class-merge helper, contact form mailto link
 middleware.ts              # immutable Cache-Control for image requests
 scripts/process-blog-posts.mjs  # md → blog-posts.json + rss.xml (postinstall)
 public/                    # images, manifest.json, sw.js, rss.xml, sitemap.xml, robots.txt
@@ -84,8 +81,6 @@ postinstall script after changing posts so they stay in sync.
 
 ## Notes
 
-- `app/components/*` duplicates the newer `components/*` — the root layout imports
-  from `components/`; the `app/components` copies are legacy from the initial build.
 - The `/plans` page exists but is hidden from navigation and the sitemap.
 - `public/sw.js` and `public/workbox-*.js` are generated files that get rewritten by
   `next-pwa` on each production build.
